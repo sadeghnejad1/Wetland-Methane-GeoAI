@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wetland methane | MikeGeoAI</title>
+<meta name="description" content="Compare methane estimates at 31 FLUXNET wetland towers under spatial holdout. Explore site histories and download the benchmark.">
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body><header><a href="https://mikegeoai.com/" class="brand">Mike<span>GeoAI</span></a><nav><a href="#methods">Methods</a><a href="https://github.com/sadeghnejad1/Wetland-Methane-GeoAI">GitHub ↗</a></nav></header>
+<main><div class="intro"><div><small>FIELD DATA &nbsp; / &nbsp; FLUXNET-CH₄ &nbsp; / &nbsp; 2006–2018</small>
+<h1>Wetland methane</h1><p>How well can a model estimate methane flux at a wetland it has never seen?</p></div><a class="download" href="predictions.csv" download>Download data ↓</a></div>
+<section class="grid">
+<article><div class="cap"><h2>31 wetland towers</h2><span>1,367 site-months</span></div>
+<div id="map" aria-label="Wetland locations"><img src="land.svg" alt="Global wetland tower map"></div>
+<div class="bar"><label for="site">Tower</label><select id="site"></select></div>
+<div class="bar"><label for="model">Model</label><select id="model"><option value="xgb">XGBoost</option><option value="rf">Random Forest</option><option value="baseline">Seasonal median</option></select></div></article>
+<article><div class="cap"><h2 id="name"></h2><span id="station"></span></div>
+<div id="location"></div><div class="legend"><b>● Tower series</b> <em>● Model</em> <span>nmol CH₄ m⁻² s⁻¹</span></div>
+<svg id="plot" viewBox="0 0 560 228" role="img" aria-label="Monthly methane flux"></svg>
+<div id="details" aria-live="polite"></div>
+<input aria-label="Inspect month" id="month" type="range" min="0" value="0">
+<div class="metrics" id="stats"></div></article></section>
+<section class="compare"><div><small>CROSS-SITE RESULTS</small><h2>Does machine learning beat the seasonal median?</h2>
+<p>The seasonal median has the lowest site-averaged error. XGBoost beats it at 12 of 31 sites and Random Forest at 14. Both uncertainty intervals include zero. These data do not establish a clear overall improvement.</p>
+<p><a href="scores.csv" download>Download site scores ↓</a></p></div>
+<div><table><caption>Mean absolute error · nmol CH₄ m⁻² s⁻¹</caption><thead><tr><th>Model</th><th>MAE</th><th>Δ vs median<br>95% interval</th></tr></thead><tbody id="results"></tbody></table><p>Lower MAE is better. Negative differences favor the model.</p></div></section>
+<section id="methods"><h2>How to read the results</h2>
+<p>Each dot marks a tower, not an emission source boundary. Select nearby or overlapping towers from the menu. The chart compares monthly averages of the <strong>gap-filled</strong> tower product with estimates made without training on that site or any tower within 100 km. Missing months break the lines.</p>
+<p>Inputs are monthly air temperature, vapor pressure deficit, precipitation, latitude and season. This retrospective comparison uses same-month weather. It cannot forecast emissions or establish a carbon credit. Each site contributes equally to the final score. Intervals resample sites 5,000 times and may be too narrow where sites are correlated.</p>
+<p>Data from <a href="https://essd.copernicus.org/articles/13/3607/2021/">Delwiche et al., FLUXNET-CH₄</a> via <a href="https://huggingface.co/datasets/ymsun99/X-MethaneWet">X-MethaneWet</a>, filtered and aggregated under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Land outlines from Natural Earth.</p></section>
+</main><footer>Mostafa Sadeghnejad, Ph.D. <a href="https://mikegeoai.com/lab.html">Research Lab ↗</a></footer></body></html>
